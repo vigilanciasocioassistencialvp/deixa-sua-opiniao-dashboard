@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Deixa sua opinião sobre a assistência social de Vale do Paraíso/RO e ajude a melhorar os serviços." />
+    <link rel="icon" href="data:," />
+    <title>Deixa sua opinião — Vale do Paraíso/RO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --esmeralda: #046a4a;
+        --esmeralda-escura: #034d35;
+        --esmeralda-profunda: #023526;
+        --lilas: #cfc3e8;
+        --lilas-claro: #ece6f8;
+        --volt: #e6ff3a;
+        --fundo: #f4f7f5;
+        --superficie: #ffffff;
+        --texto: #17332a;
+        --texto-suave: #4c655c;
+        --linha: #d9e4de;
+        --sombra: 0 18px 45px rgba(2, 53, 38, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fundo: #0d1f19;
+          --superficie: #152b23;
+          --texto: #eef7f2;
+          --texto-suave: #b9cec4;
+          --linha: #2a463b;
+          --lilas-claro: #2b2542;
+          --sombra: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--fundo);
+        color: var(--texto);
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { -webkit-tap-highlight-color: transparent; }
+      .pagina { max-width: 1120px; margin: 0 auto; padding: 20px 20px 36px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        background:
+          radial-gradient(560px 340px at 88% -10%, rgba(207, 195, 232, 0.38), rgba(207, 195, 232, 0) 62%),
+          radial-gradient(420px 300px at -8% 115%, rgba(230, 255, 58, 0.16), rgba(230, 255, 58, 0) 60%),
+          linear-gradient(135deg, var(--esmeralda) 0%, var(--esmeralda-escura) 58%, var(--esmeralda-profunda) 100%);
+        color: #ffffff;
+        padding: clamp(30px, 5.5vw, 58px);
+        box-shadow: var(--sombra);
+      }
+      .hero-grade {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: clamp(26px, 4vw, 52px);
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .orgao {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--lilas-claro);
+        margin: 0 0 18px;
+      }
+      .orgao::before {
+        content: "";
+        width: 26px;
+        height: 4px;
+        border-radius: 99px;
+        background: var(--volt);
+        flex: none;
+      }
+      h1 {
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-weight: 600;
+        font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+        line-height: 1.04;
+        letter-spacing: 0.01em;
+        margin: 0 0 18px;
+        text-wrap: balance;
+      }
+      h1 .destaque { color: var(--volt); }
+      .convite {
+        font-size: clamp(1.05rem, 2vw, 1.22rem);
+        color: #e7f3ed;
+        margin: 0 0 26px;
+        max-width: 34rem;
+      }
+      .convite strong { color: #ffffff; }
+
+      .botao-principal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 64px;
+        padding: 16px 34px;
+        border-radius: 999px;
+        background: var(--volt);
+        color: var(--esmeralda-profunda);
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .botao-principal:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32); background: #efff6b; }
+      .botao-principal:active { transform: translateY(0); }
+      .botao-principal:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+      .botao-principal svg { flex: none; }
+      .botao-nota {
+        margin: 14px 0 0;
+        font-size: 0.95rem;
+        color: #cfe4da;
+      }
+
+      /* Balões de conversa decorativos */
+      .baloes { position: relative; min-height: 300px; }
+      .balao {
+        position: absolute;
+        border-radius: 20px;
+        padding: 16px 18px;
+        font-size: 0.98rem;
+        font-weight: 500;
+        line-height: 1.4;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      }
+      .balao::after {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        transform: rotate(45deg);
+        border-radius: 3px;
+      }
+      .balao-1 {
+        top: 0; left: 4%;
+        width: min(78%, 300px);
+        background: #ffffff;
+        color: var(--esmeralda-profunda);
+      }
+      .balao-1::after { left: 34px; bottom: -8px; background: #ffffff; }
+      .balao-2 {
+        top: 118px; right: 0;
+        width: min(72%, 270px);
+        background: var(--lilas);
+        color: #2c2145;
+      }
+      .balao-2::after { right: 34px; bottom: -8px; background: var(--lilas); }
+      .balao-3 {
+        top: 228px; left: 10%;
+        width: min(66%, 240px);
+        background: var(--volt);
+        color: var(--esmeralda-profunda);
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-weight: 600;
+        font-size: 1.08rem;
+        letter-spacing: 0.02em;
+      }
+      .balao-3::after { left: 30px; top: -8px; background: var(--volt); }
+      .balao small { display: block; font-weight: 400; font-size: 0.85rem; opacity: 0.78; margin-top: 3px; }
+
+      /* ---------- Temas ---------- */
+      .temas { margin-top: 34px; }
+      .temas h2, .passos h2 {
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-weight: 600;
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        color: var(--esmeralda);
+        margin: 0 0 8px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .temas h2, .passos h2 { color: #7fd8b8; }
+      }
+      .temas p, .passos > p { color: var(--texto-suave); margin: 0 0 18px; max-width: 44rem; }
+      .lista-temas {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .lista-temas li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--superficie);
+        border: 1.5px solid var(--linha);
+        font-weight: 500;
+        font-size: 1rem;
+      }
+      .lista-temas li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--esmeralda);
+        flex: none;
+      }
+      .lista-temas li:nth-child(even)::before { background: #9b86d6; }
+
+      /* ---------- Passos ---------- */
+      .passos { margin-top: 40px; }
+      .grade-passos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .passo {
+        background: var(--superficie);
+        border: 1px solid var(--linha);
+        border-radius: 20px;
+        padding: 24px 22px 22px;
+      }
+      .passo-numero {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--esmeralda);
+        color: #ffffff;
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .passo:nth-child(2) .passo-numero { background: #7d63c4; }
+      .passo:nth-child(3) .passo-numero { background: var(--volt); color: var(--esmeralda-profunda); }
+      .passo h3 {
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-weight: 600;
+        font-size: 1.18rem;
+        margin: 0 0 7px;
+      }
+      .passo p { margin: 0; color: var(--texto-suave); font-size: 0.99rem; }
+      .passo p strong { color: var(--texto); }
+
+      .aviso {
+        margin-top: 18px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: var(--lilas-claro);
+        border-radius: 18px;
+        padding: 18px 20px;
+        font-size: 0.99rem;
+      }
+      .aviso svg { flex: none; margin-top: 2px; color: var(--esmeralda); }
+      @media (prefers-color-scheme: dark) { .aviso svg { color: var(--lilas); } }
+      .aviso p { margin: 0; }
+      .aviso strong { font-weight: 700; }
+
+      /* ---------- Chamada final + rodapé ---------- */
+      .chamada-final {
+        margin-top: 40px;
+        text-align: center;
+        background: var(--superficie);
+        border: 1px solid var(--linha);
+        border-radius: 24px;
+        padding: clamp(28px, 4.5vw, 44px) 24px;
+      }
+      .chamada-final h2 {
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-weight: 600;
+        font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+        margin: 0 0 10px;
+        text-wrap: balance;
+      }
+      .chamada-final p { color: var(--texto-suave); margin: 0 auto 24px; max-width: 36rem; }
+      .chamada-final .botao-principal {
+        background: var(--esmeralda);
+        color: #ffffff;
+        box-shadow: 0 12px 26px rgba(4, 106, 74, 0.32);
+      }
+      .chamada-final .botao-principal:hover { background: var(--esmeralda-escura); }
+      .chamada-final .botao-principal:focus-visible { outline-color: var(--esmeralda); }
+
+      footer {
+        margin-top: 34px;
+        padding-top: 20px;
+        border-top: 1px solid var(--linha);
+        text-align: center;
+        color: var(--texto-suave);
+        font-size: 0.94rem;
+      }
+      footer .rodape-nome {
+        font-family: "Oswald", "Roboto", sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--esmeralda);
+        font-size: 1.02rem;
+      }
+      @media (prefers-color-scheme: dark) { footer .rodape-nome { color: #7fd8b8; } }
+      footer p { margin: 4px 0 0; }
+
+      @media (max-width: 820px) {
+        .pagina { padding: 14px 14px 30px; }
+        .hero { border-radius: 22px; padding: 30px 22px 34px; }
+        .hero-grade { grid-template-columns: minmax(0, 1fr); }
+        .baloes { min-height: 0; display: none; }
+        .botao-principal { width: 100%; padding: 16px 20px; }
+        .botao-nota { text-align: center; }
+        .grade-passos { grid-template-columns: minmax(0, 1fr); }
+        .passo { padding: 20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .botao-principal { transition: none; }
+        .botao-principal:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="pagina">
+      <section class="hero" aria-labelledby="titulo">
+        <div class="hero-grade">
+          <div>
+            <p class="orgao">Observatório Socioassistencial de Vale do Paraíso/RO</p>
+            <h1 id="titulo">Deixa sua <span class="destaque">opinião</span></h1>
+            <p class="convite">
+              Você que mora em <strong>Vale do Paraíso/RO</strong>: conte o que está
+              funcionando, o que precisa melhorar e o que você espera da
+              <strong>assistência social do município</strong>. Sua opinião ajuda a
+              gestão a tomar decisões melhores e a melhorar os serviços para toda a população.
+            </p>
+            <a
+              class="botao-principal"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeYfj0H_CN4nHRsXDxSY9vpQO_Xb3wGV_uIi7UuuOK5ezfP3A/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 20h4.5L19.6 8.9a2.1 2.1 0 0 0-3-3L5.5 17 4 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m14.5 6.5 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Enviar minha opinião
+            </a>
+            <p class="botao-nota">O botão abre o formulário “Deixa sua opinião” em uma nova aba. Não precisa fazer login.</p>
+          </div>
+
+          <div class="baloes" aria-hidden="true">
+            <div class="balao balao-1">O atendimento melhorou?<small>Conte como foi sua experiência</small></div>
+            <div class="balao balao-2">Tem uma sugestão para o bairro?<small>Escreva do seu jeito</small></div>
+            <div class="balao balao-3">Sua voz importa!</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="temas" aria-labelledby="temas-titulo">
+        <h2 id="temas-titulo">Sobre o que você pode opinar</h2>
+        <p>Vale elogio, crítica, sugestão ou relato sobre qualquer serviço da assistência social, como:</p>
+        <ul class="lista-temas">
+          <li>CRAS</li>
+          <li>Bolsa Família</li>
+          <li>Cadastro Único (CadÚnico)</li>
+          <li>Criança Feliz</li>
+          <li>Benefícios</li>
+          <li>Atendimento</li>
+        </ul>
+      </section>
+
+      <section class="passos" aria-labelledby="passos-titulo">
+        <h2 id="passos-titulo">Como enviar, em 3 passos</h2>
+        <p>É rápido: você escolhe o assunto, escreve do seu jeito e envia — sem precisar fazer login.</p>
+        <div class="grade-passos">
+          <article class="passo">
+            <span class="passo-numero" aria-hidden="true">1</span>
+            <h3>Clique no botão</h3>
+            <p>Toque em <strong>“Enviar minha opinião”</strong> aqui nesta página.</p>
+          </article>
+          <article class="passo">
+            <span class="passo-numero" aria-hidden="true">2</span>
+            <h3>Escolha o assunto e escreva</h3>
+            <p>No formulário, escolha sobre o que é a sua opinião — <strong>CRAS, Bolsa Família, CadÚnico, Criança Feliz, Benefícios, Atendimento ou Outro</strong> — e escreva o texto do seu jeito.</p>
+          </article>
+          <article class="passo">
+            <span class="passo-numero" aria-hidden="true">3</span>
+            <h3>Envie e pronto</h3>
+            <p>Toque em enviar no formulário. <strong>Nome, bairro/localidade e WhatsApp são opcionais</strong> — só preencha se quiser receber retorno.</p>
+          </article>
+        </div>
+
+        <div class="aviso">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3 5 5.8v5.4c0 4.5 3 7.6 7 9.3 4-1.7 7-4.8 7-9.3V5.8L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="m9 11.6 2.1 2.1L15.4 9.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p>
+            <strong>Você escolhe se quer se identificar:</strong> pode responder sem se
+            identificar. O formulário não pede login nem coleta o seu e-mail, e a sua resposta
+            vai somente para a equipe da Vigilância Socioassistencial — ninguém de fora vê a
+            opinião dos outros. Evite incluir senhas ou dados que você não queira compartilhar.
+          </p>
+        </div>
+      </section>
+
+      <section class="chamada-final" aria-labelledby="chamada-titulo">
+        <h2 id="chamada-titulo">Pronto para deixar sua opinião?</h2>
+        <p>Cada opinião recebida ajuda o Observatório Socioassistencial a entender a realidade de Vale do Paraíso/RO e a melhorar os serviços da assistência social.</p>
+        <a
+          class="botao-principal"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSeYfj0H_CN4nHRsXDxSY9vpQO_Xb3wGV_uIi7UuuOK5ezfP3A/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20h4.5L19.6 8.9a2.1 2.1 0 0 0-3-3L5.5 17 4 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m14.5 6.5 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Enviar minha opinião
+        </a>
+      </section>
+
+      <footer>
+        <span class="rodape-nome">Observatório Socioassistencial de Vale do Paraíso/RO — SEMTAS</span>
+      </footer>
+    </main>
+  </body>
+</html>
